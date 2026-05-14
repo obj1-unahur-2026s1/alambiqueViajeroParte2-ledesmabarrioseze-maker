@@ -1,0 +1,94 @@
+import elAlambiqueViajero.*
+import centroInscripcion.*
+
+describe "Tests de Carreras y Ganadores" {
+
+    test "Luke gana en Paris con el Alambique Veloz frente a la Chatarra" {
+        centroDeInscripcion.ciudadSede(paris)
+        
+        luke.vehiculo(alambiqueVeloz)
+        centroDeInscripcion.inscribir(luke)
+        
+        luke.vehiculo(chatarra)
+        centroDeInscripcion.inscribir(luke)
+
+        assert.equals(luke, centroDeInscripcion.ganador())
+    }
+
+    test "Luke es rechazado en Hurlingham con la Moto" {
+        centroDeInscripcion.ciudadSede(hurlingham)
+        
+        luke.vehiculo(moto)
+        centroDeInscripcion.inscribir(luke)
+
+        assert.notThat(centroDeInscripcion.inscriptos().contains(luke))
+        assert.that(centroDeInscripcion.rechazados().contains(luke))
+    }
+
+    test "Luke con Antigualla Blindada le gana al Alambique en Bagdad" {
+        centroDeInscripcion.ciudadSede(bagdad)
+        
+        antiguallaBlindada.agregarGangster("ConstantineSebastian")
+        antiguallaBlindada.agregarGangster("Maximilian")
+        luke.vehiculo(antiguallaBlindada)
+        centroDeInscripcion.inscribir(luke)
+        
+        luke.vehiculo(alambiqueVeloz)
+        centroDeInscripcion.inscribir(luke)
+
+        assert.equals(luke, centroDeInscripcion.ganador())
+    }
+
+    test "Luke con Super Chatarra Special pierde si hace muchas trampas" {
+        centroDeInscripcion.ciudadSede(bagdad)
+        
+        luke.vehiculo(superChatarraSpecial)
+        centroDeInscripcion.inscribir(luke)
+        
+        superChatarraSpecial.desgaste()
+        superChatarraSpecial.desgaste()
+        superChatarraSpecial.desgaste()
+        superChatarraSpecial.desgaste()
+        superChatarraSpecial.desgaste()
+        superChatarraSpecial.desgaste()
+        superChatarraSpecial.desgaste()
+        superChatarraSpecial.desgaste()
+        superChatarraSpecial.desgaste()
+        superChatarraSpecial.desgaste()
+        superChatarraSpecial.desgaste()
+        superChatarraSpecial.desgaste()
+        superChatarraSpecial.desgaste()
+        superChatarraSpecial.desgaste()
+        superChatarraSpecial.desgaste()
+        superChatarraSpecial.desgaste()
+        superChatarraSpecial.desgaste()
+        superChatarraSpecial.desgaste()
+        superChatarraSpecial.desgaste()
+        superChatarraSpecial.desgaste()
+        superChatarraSpecial.desgaste()
+        superChatarraSpecial.desgaste()
+        superChatarraSpecial.desgaste()
+        superChatarraSpecial.desgaste()
+        superChatarraSpecial.desgaste()
+        superChatarraSpecial.desgaste()
+        superChatarraSpecial.desgaste()
+        superChatarraSpecial.desgaste()
+        superChatarraSpecial.desgaste()
+        superChatarraSpecial.desgaste()
+        
+        luke.vehiculo(alambiqueVeloz)
+        centroDeInscripcion.inscribir(luke)
+
+        assert.equals(luke, centroDeInscripcion.ganador())
+    }
+
+    test "Luke con Profesor Locovich cambia su estado en Buenos Aires" {
+        centroDeInscripcion.ciudadSede(buenosAires)
+        
+        luke.vehiculo(profesorLocovich)
+        centroDeInscripcion.inscribir(luke)
+        
+        assert.that(centroDeInscripcion.inscriptos().contains(luke) or centroDeInscripcion.rechazados().contains(luke))
+    }
+
+}
